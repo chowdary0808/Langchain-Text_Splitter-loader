@@ -1,4 +1,4 @@
-from langchain.text_splitter import CharacterTextSplitter
+from langchain_text_splitters import CharacterTextSplitter
 from langchain_community.document_loaders import PyPDFLoader
 
 loader = PyPDFLoader('dl-curriculum.pdf')
@@ -13,4 +13,4 @@ splitter = CharacterTextSplitter(
 
 result = splitter.split_documents(docs)
 
-print(result[1].page_content)
+print(result[1].page_content.encode('utf-8', errors='replace').decode('utf-8'))
